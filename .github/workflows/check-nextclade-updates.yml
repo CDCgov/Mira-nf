@@ -30,10 +30,13 @@ jobs:
       - name: Parse current versions from workflow
         id: current
         run: |
-          # Extract current Nextclade container version from getnextcladedataset module
-          CURRENT_VERSION=$(grep -oP "container 'nextstrain/nextclade:\K[^']+" modules/local/getnextcladedataset/main.nf)
+          # Extract the Nextclade image versions used by the pipeline and baked sandbox
+          CURRENT_VERSION=$(grep -oP "^\s*nextclade_image\s*=\s*'nextstrain/nextclade:\K[^']+" nextflow.config)
+          DOCKER_VERSION=$(grep -oP '^ARG NEXTCLADE_IMAGE=nextstrain/nextclade:\K\S+' Dockerfile)
           echo "nextclade_version=${CURRENT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "docker_version=${DOCKER_VERSION}" >> "$GITHUB_OUTPUT"
           echo "Current Nextclade version: ${CURRENT_VERSION}"
+          echo "Dockerfile Nextclade version: ${DOCKER_VERSION}"
 
           # Extract current dataset tags from the nextclade subworkflow
           # Parse the nextclade_tags map from subworkflows/local/nextclade/main.nf
@@ -133,6 +136,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CURRENT_VERSION: ${{ steps.current.outputs.nextclade_version }}
+          DOCKER_VERSION: ${{ steps.current.outputs.docker_version }}
           LATEST_VERSION: ${{ env.LATEST_NEXTCLADE_VERSION }}
           CURRENT_TAGS: ${{ steps.current.outputs.current_tags }}
           LATEST_TAGS: ${{ steps.latest.outputs.latest_tags }}
@@ -143,6 +147,7 @@ jobs:
           import subprocess
 
           current_version = os.environ["CURRENT_VERSION"]
+          docker_version = os.environ["DOCKER_VERSION"]
           latest_version = os.environ["LATEST_VERSION"]
           current_tags = json.loads(os.environ["CURRENT_TAGS"])
           latest_tags = json.loads(os.environ["LATEST_TAGS"])
@@ -150,13 +155,14 @@ jobs:
           changes = []
 
           # Check Nextclade version
-          version_changed = current_version != latest_version
+          version_changed = current_version != latest_version or docker_version != latest_version
           if version_changed:
               changes.append(
                   f"### Nextclade Version\n"
                   f"| | Version |\n"
                   f"|---|---|\n"
-                  f"| **Current** | `{current_version}` |\n"
+                  f"| **Pipeline** | `{current_version}` |\n"
+                  f"| **Dockerfile** | `{docker_version}` |\n"
                   f"| **Latest** | `{latest_version}` |\n"
               )
 
@@ -189,11 +195,11 @@ jobs:
               "and/or dataset tags are available.\n\n"
               + "\n\n".join(changes) +
               "\n\n### Files to Update\n"
-              "- `modules/local/getnextcladedataset/main.nf` — container version\n"
-              "- `modules/local/runnextclade/main.nf` — container version\n"
+              "- `nextflow.config` — pipeline container version\n"
+              "- `Dockerfile` — baked Nextclade sandbox version\n"
               "- `subworkflows/local/nextclade/main.nf` — dataset tags\n"
               "\n### Steps\n"
-              "1. Update the container tag in the module files if the Nextclade version changed.\n"
+              "1. Update the container tags in `nextflow.config` and `Dockerfile` if needed.\n"
               "2. Update the `nextclade_tags` map in the nextclade subworkflow for any changed dataset tags.\n"
               "3. Run tests to verify compatibility.\n"
               "4. Update `CHANGELOG.md` with the new versions.\n"
@@ -202,7 +208,10 @@ jobs:
           title = "chore: bump Nextclade"
           parts = []
           if version_changed:
-              parts.append(f"v{current_version} → v{latest_version}")
+              if current_version == docker_version:
+                  parts.append(f"v{current_version} → v{latest_version}")
+              else:
+                  parts.append(f"pipeline v{current_version}, Dockerfile v{docker_version} → v{latest_version}")
           if tag_rows:
               parts.append(f"{len(tag_rows)} dataset tag(s)")
           title += " — " + " & ".join(parts)
