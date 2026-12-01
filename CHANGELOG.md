@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## v2.3.1 - 2026-12-02
 
 - [Amanda Sullivan](https://github.com/mandysulli)
+- [Sam Wiley](https://github.com/samcwiley)
 
 ### Associated Tags
 
@@ -30,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | rsv_a          | 2026-04-14--11-55-23Z |
 | rsv_b          | 2026-04-14--11-55-23Z |
 | sars-cov-2     | 2026-11-18--10-44-04Z |
+
+### Changed
+
+- [PR #199](https://github.com/CDCgov/Mira-nf/pull/199) - Changed `mira-oxide`
+  and `irma-core` modules to use full argument names
 
 ## v2.3.0 - 2026-11-25
 

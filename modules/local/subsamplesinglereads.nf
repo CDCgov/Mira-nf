@@ -21,7 +21,7 @@ process SUBSAMPLESINGLEREADS {
     """
     irma-core sampler \\
         ${fastq_file} \\
-        -o ${sample}_subsampled.fastq \\
+        --output ${sample}_subsampled.fastq \\
         --subsample-target ${target} \\
         --verbose \\
         1> ${sample}.${barcode}.subsampler.stdout.log \\
