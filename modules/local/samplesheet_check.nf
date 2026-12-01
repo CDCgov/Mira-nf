@@ -16,7 +16,7 @@ process SAMPLESHEET_CHECK {
     // This script is bundled with the pipeline, in mira/cli/bin/
     """
     mira-oxide samplesheet-check \\
-        --file-in ${samplesheet} \\ 
+        --file-in ${samplesheet} \\
         --file-out samplesheet.valid.csv
 
     cat <<-END_VERSIONS > versions.yml

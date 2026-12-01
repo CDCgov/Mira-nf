@@ -142,7 +142,7 @@ else
 fi
 
 # Run nextflow
-module load nextflow/25.10.4
+module load nextflow/26.04.4
 nextflow run "$DIRNAME"/Mira-nf/main.nf \
     --input "$INPUT" \
     --outdir "$OUTPATH" \
