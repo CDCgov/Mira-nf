@@ -22,8 +22,8 @@ process FLUTRIMPRIMERS {
     irma-core trimmer  \\
         ${subsampled_fastq_1} \\
 	    ${subsampled_fastq_2} \\
-	    -1 ${sample}_ptrim_R1.fastq \\
-	    -2 ${sample}_ptrim_R2.fastq \\
+	    --output ${sample}_ptrim_R1.fastq \\
+	    --output2 ${sample}_ptrim_R2.fastq \\
 	    --primer-trim ${primers} \\
 	    --p-end B \\
 	    --polyg-trim 10 \\

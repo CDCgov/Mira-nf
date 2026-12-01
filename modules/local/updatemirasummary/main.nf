@@ -25,7 +25,7 @@ process UPDATEMIRASUMMARY {
 
     script:
     def args = task.ext.args ?: ''
-    def parquet_args = params.parquet_files ? '-f' : ''
+    def parquet_args = params.parquet_files ? '--parq' : ''
 
     """
     # Read Nextclade version from file
@@ -35,14 +35,14 @@ process UPDATEMIRASUMMARY {
     cp ${nextclade_tsv_files} ./nextclade
 
     mira-oxide summary-report-update \\
-        -s ${summary_csv} \\
-        -t ${summary_html} \\
-        -i ./nextclade \\
-        -v ${virus} \\
-        -r ${runid} \\
-        -o ./ \\
-        -n \$nextclade_version \\
-        -m ${nextclade_metadata} \\
+        --summary-csv ${summary_csv} \\
+        --static-html-path ${summary_html} \\
+        --nextclade_path ./nextclade \\
+        --virus ${virus} \\
+        --runid ${runid} \\
+        --output-path ./ \\
+        --nextclade-version \$nextclade_version \\
+        --nextclade-metadata ${nextclade_metadata} \\
         ${parquet_args} \\
         ${args}
 

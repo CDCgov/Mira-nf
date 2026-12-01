@@ -22,7 +22,14 @@ process FINDCHEMISTRY {
     def experiment = irma_config == 'ad' ? 'FLU-AD' : params.e
 
     """
-    mira-oxide find-chemistry --sample "${sample}" --fastq "${fastq}" --experiment "${experiment}" --wd-path "${projectDir}" --read-count "${read_counts}" --irma-config "${irma_config}" --irma-config-path "${custom_irma_config}"
+    mira-oxide find-chemistry \\
+        --sample "${sample}" \\
+        --fastq "${fastq}" \\
+        --experiment "${experiment}" \\
+        --wd-path "${projectDir}" \\
+        --read-count "${read_counts}" \\
+        --irma-config "${irma_config}" \\
+        --irma-config-path "${custom_irma_config}"
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}": findchemistry: mira-oxide \$(mira-oxide --version |& sed '1!d ; s/mira-oxide //')

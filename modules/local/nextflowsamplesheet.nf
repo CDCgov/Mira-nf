@@ -23,9 +23,17 @@ process NEXTFLOWSAMPLESHEET {
 
     """
     if [[ "${experiment_type}" == *"Illumina"* ]]; then
-        mira-oxide create-nextflow-samplesheet -s "${samplesheet}" -r "${fastq_files}" -e "${experiment_type}" ${sleep_arg}
+        mira-oxide create-nextflow-samplesheet \\
+            --samplesheet "${samplesheet}" \\
+            --runid "${fastq_files}" \\
+            --experiment-type "${experiment_type}" \\
+            ${sleep_arg}
     elif [[ "${experiment_type}" == *"ONT"* ]]; then
-        mira-oxide create-nextflow-samplesheet -s "${samplesheet}" -r "${params.outdir}" -e "${experiment_type}" ${sleep_arg}
+        mira-oxide create-nextflow-samplesheet \\
+            --samplesheet "${samplesheet}" \\
+            --runid "${params.outdir}" \\
+            --experiment-type "${experiment_type}" \\
+            ${sleep_arg}
     fi
 
     cat <<-END_VERSIONS > versions.yml
