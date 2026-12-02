@@ -31,6 +31,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | rsv_b          | 2026-04-14--11-55-23Z |
 | sars-cov-2     | 2026-11-18--10-44-04Z |
 
+### `Dependencies`
+
+- [PR #202](https://github.com/CDCgov/Mira-nf/pull/202) - bump the nextclade tags for h1n1, h3n2 and sars-cov-2
+- [PR #203](https://github.com/CDCgov/Mira-nf/pull/203) - bump the mira-oxide to version 1.6.2 to resolve string in float column error. 
+
+
 ## v2.3.0 - 2026-11-25
 
 - [Amanda Sullivan](https://github.com/mandysulli)
@@ -61,14 +67,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | rsv_b          | 2026-04-14--11-55-23Z |
 | sars-cov-2     | 2026-06-16--14-30-45Z |
 
-### Added
+### `Added`
 
 - [PR #196](https://github.com/CDCgov/Mira-nf/pull/196) - Added new utility workflow flags: `--all-diffs`, `--positions-of-interest`, `--reference_seq_fasta`, and `--variants_table` to support refined variant analysis workflows
 - [PR #196](https://github.com/CDCgov/Mira-nf/pull/196) - Added `ALLDIFFS` module configuration to all execution profiles (modules.config, modules_arm64.config, modules_docker.config, modules_docker_arm64.config, modules_podman.config, modules_podman_arm64.config)
 - [PR #196](https://github.com/CDCgov/Mira-nf/pull/196) - Added support for running find_positions_of_interest workflow via command-line with new flag structure
 - [PR #196](https://github.com/CDCgov/Mira-nf/pull/196) - Updated `MIRA_nextflow.sh` script to support new flags with proper command-line parsing and argument passing
 
-### Changed
+### `Changed`
 
 - [PR #194](https://github.com/CDCgov/Mira-nf/pull/194) - Added functionality in `NEXTFLOWSAMPLESHEET` module to skip the 1-minute sleep
   if the pipeline is being run locally (task executor is not SGE or slurm)
