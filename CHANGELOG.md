@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | irma-core     | 0.12.1  |
 | IRMA          | 1.4.0   |
 | DAIS-ribosome | 2.2.0   |
-| mira-oxide    | 1.6.1   |
+| mira-oxide    | 1.6.2   |
 | nextclade     | 3.30.0  |
 
 ### Nextclade Tags Used
