@@ -33,15 +33,15 @@ workflow NEXTCLADE {
 
     // Most recent Nextclade dataset tags
     def nextclade_tags = [
-        "flu_h3n2_ha": "2026-08-07--07-54-41Z",
-        "flu_h1n1pdm_ha": "2026-04-14--11-55-23Z",
+        "flu_h3n2_ha": "2026-11-18--10-44-04Z",
+        "flu_h1n1pdm_ha": "2026-11-18--10-44-04Z",
         "flu_vic_ha": "2026-04-14--11-55-23Z",
-        "flu_h3n2_na": "2026-08-07--07-54-41Z",
-        "flu_h1n1pdm_na": "2026-04-14--11-55-23Z",
+        "flu_h3n2_na": "2026-11-18--10-44-04Z",
+        "flu_h1n1pdm_na": "2026-11-18--10-44-04Z",
         "flu_vic_na": "2026-04-14--11-55-23Z",
         "rsv_a": "2026-04-14--11-55-23Z",
         "rsv_b": "2026-04-14--11-55-23Z",
-        "sars-cov-2": "2026-06-16--14-30-45Z",
+        "sars-cov-2": "2026-11-18--10-44-04Z",
     ]
 
     // Assume channel carrying paths to generated FASTAs
