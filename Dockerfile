@@ -118,7 +118,7 @@ ARG MIRA_OXIDE_IMAGE=ghcr.io/cdcgov/mira-oxide:v1.6.1
 ARG IRMA_CORE_IMAGE=ghcr.io/cdcgov/irma-core:v0.12.1
 ARG IRMA_IMAGE=cdcgov/irma:v1.4.0
 ARG DAIS_RIBOSOME_IMAGE=cdcgov/dais-ribosome:v2.2.0
-ARG NEXTCLADE_IMAGE=nextstrain/nextclade:3.21.2
+ARG NEXTCLADE_IMAGE=nextstrain/nextclade:3.30.0
 
 # Pull Singularity images and convert to sandboxes
 RUN mkdir -p ${PROJECT_DIR}/sandboxes \
