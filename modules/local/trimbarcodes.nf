@@ -21,7 +21,7 @@ process TRIMBARCODES {
     """
     irma-core trimmer  \\
          ${subsample_file_path} \\
-	     -o ${sample}_trimmed.fastq \\
+	     --output ${sample}_trimmed.fastq \\
 	     --barcode-trim ${seq} \\
 	     --b-end b \\
 	     --b-hdist 3 \\
