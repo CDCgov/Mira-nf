@@ -1,6 +1,8 @@
-# To cite MIRA-NF
+# Citations
 
-```
+## To Cite MIRA-NF
+
+```R
 citEntry(
   entry    = "manual",
   title    = "MIRA-NF: A Nextflow Pipeline for Influenza, SARS-CoV-2 and RSV Assembly and Curation",
@@ -14,17 +16,17 @@ citEntry(
 )
 ```
 
-# cdcgov/MIRA-NF: Citations
+## cdcgov/MIRA-NF: Citations
 
-## [nf-core](https://pubmed.ncbi.nlm.nih.gov/32055031/)
+### [nf-core](https://pubmed.ncbi.nlm.nih.gov/32055031/)
 
 > Ewels PA, Peltzer A, Fillinger S, Patel H, Alneberg J, Wilm A, Garcia MU, Di Tommaso P, Nahnsen S. The nf-core framework for community-curated bioinformatics pipelines. Nat Biotechnol. 2020 Mar;38(3):276-278. doi: 10.1038/s41587-020-0439-x. PubMed PMID: 32055031.
 
-## [Nextflow](https://pubmed.ncbi.nlm.nih.gov/28398311/)
+### [Nextflow](https://pubmed.ncbi.nlm.nih.gov/28398311/)
 
 > Di Tommaso P, Chatzou M, Floden EW, Barja PP, Palumbo E, Notredame C. Nextflow enables reproducible computational workflows. Nat Biotechnol. 2017 Apr 11;35(4):316-319. doi: 10.1038/nbt.3820. PubMed PMID: 28398311.
 
-## Pipeline tools
+### Pipeline tools
 
 - [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
@@ -48,9 +50,9 @@ citEntry(
 
 - [`Nextclade`](https://github.com/nextstrain/nextclade)
 
-> Aksamentov, I., Roemer, C., Hodcroft, E. B., & Neher, R. A., (2021). Nextclade: clade assignment, mutation calling and quality control for viral genomes. Journal of Open Source Software, 6(67), 3773, https://doi.org/10.21105/joss.03773
+> Aksamentov, I., Roemer, C., Hodcroft, E. B., & Neher, R. A., (2021). Nextclade: clade assignment, mutation calling and quality control for viral genomes. Journal of Open Source Software, 6(67), 3773, <https://doi.org/10.21105/joss.03773>
 
-## Software packaging/containerisation tools
+### Software packaging/containerisation tools
 
 - [Docker](https://dl.acm.org/doi/10.5555/2600239.2600241)
 

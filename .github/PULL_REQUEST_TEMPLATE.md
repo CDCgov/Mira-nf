@@ -11,12 +11,12 @@ Remember that PRs should be made against the dev branch, unless you're preparing
 Learn more about contributing: [CONTRIBUTING.md](https://github.com/mira-nf/mira/tree/master/.github/CONTRIBUTING.md)
 -->
 
-## PR checklist
+# PR checklist
 
 - [ ] This comment contains a description of changes (with reason).
 - [ ] If you've fixed a bug or added code that should be tested, add tests!
 - [ ] If you've added a new tool - have you followed the pipeline conventions in the [contribution docs](https://github.com/CDCgov/MIRA-NF/tree/master/.github/CONTRIBUTING.md)
-- [ ] Make sure your code lints (`nf-core pipelines lint`).
+- [ ] Make sure your code lints (`nf-core pipelines lint`) without tests failing. Warnings are allowed.
 - [ ] Ensure the test suite passes (`nextflow run . -profile test,docker --outdir <OUTDIR>`).
 - [ ] Check for unexpected warnings in debug mode (`nextflow run . -profile debug,test,docker --outdir <OUTDIR>`).
 - [ ] Usage Documentation in `docs/usage.md` is updated.

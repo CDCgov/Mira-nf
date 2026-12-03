@@ -37,7 +37,7 @@ process UPDATEMIRASUMMARY {
     mira-oxide summary-report-update \\
         --summary-csv ${summary_csv} \\
         --static-html-path ${summary_html} \\
-        --nextclade_path ./nextclade \\
+        --nextclade-path ./nextclade \\
         --virus ${virus} \\
         --runid ${runid} \\
         --output-path ./ \\

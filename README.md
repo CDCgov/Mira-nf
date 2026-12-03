@@ -1,10 +1,10 @@
-[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.XXXXXXX)
+<!-- markdownlint-configure-file {"MD033": {"allowed_elements": ["img"]}} -->
+# <img src="assets/mira-logo-midjourney_20230526_rmbkgnd.png" align="left" width="190" alt="Dr. Mira"/> MIRA-NF: A Nextflow Pipeline for Influenza, SARS-CoV-2 and RSV Assembly and Curation
+
 [![Nextflow](https://img.shields.io/badge/nextflow%20DSL2-%E2%89%A523.04.0-23aa62.svg)](https://www.nextflow.io/)
 [![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)
 [![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
 [![Launch on Nextflow Tower](https://img.shields.io/badge/Launch%20%F0%9F%9A%80-Nextflow%20Tower-%234256e7)](https://tower.nf/launch?pipeline=https://github.com/cdcgov/mira-nf)
-
-# <img src="assets/mira-logo-midjourney_20230526_rmbkgnd.png" align="left" width="190" /> MIRA-NF: A Nextflow Pipeline for Influenza, SARS-CoV-2 and RSV Assembly and Curation
 
 **General disclaimer:** This repository was created for use by CDC programs to collaborate on public health related projects in support of the [CDC mission](https://www.cdc.gov/about/divisions-offices/index.html). GitHub is not hosted by the CDC, but is a third party website used by CDC and its partners to share information and collaborate on software. CDC use of GitHub does not imply an endorsement of any one particular service, product, or enterprise.
 
@@ -14,7 +14,7 @@ Administrators for this service reserve the right to moderate all information us
 
 The material embodied in this software is provided to you "as-is" and without warranty of any kind, express, implied or otherwise, including without limitation, any warranty of fitness for a particular purpose. In no event shall the Centers for Disease Control and Prevention (CDC) or the United States (U.S.) government be liable to you or anyone else for any direct, special, incidental, indirect or consequential damages of any kind, or any damages whatsoever, including without limitation, loss of profit, loss of use, savings or revenue, or the claims of third parties, whether or not CDC or the U.S. government has been advised of the possibility of such loss, however caused and on any theory of liability, arising out of or in connection with the possession, use or performance of this software.
 
-# Introduction to Full Analysis Workflows
+## Introduction to Full Analysis Workflows
 
 **cdcgov/mira-nf** is a bioinformatics pipeline that assembles Influenza genomes, SARS-CoV-2 genomes, the SARS-CoV-2 spike-gene and RSV genomes when given the raw fastq files and a samplesheet. cdcgov/mira-nf can analyze reads from both Illumina and OxFord Nanopore sequencing machines.
 
@@ -30,7 +30,7 @@ MIRA-NF performs these steps for genome assembly and curation:
 8. Collect results from IRMA and DAIS-Ribosome to create Mira reoprts (JSON, HTML, FASTA, CSV and optional PARQ files)([`mira-oxide`](https://github.com/CDCgov/mira-oxide))
 9. Nextclade (optional)([`Nextclade`](https://github.com/nextstrain/nextclade))
 
-## MIRA-NF is able to analyze 7 data types
+### MIRA-NF is able to analyze 7 data types
 
 |                            | Illumina | ONT |
 | -------------------------- | -------- | --- |
@@ -42,13 +42,20 @@ MIRA-NF performs these steps for genome assembly and curation:
 ![MIRA-NF workflows](docs/images/mira_nf_workflow_img_v7.png)
 _MIRA-NF workflows_
 
-# Usage
+## Usage
 
 > To run this pipeline you will need to have these programs installed:
 
-1. Nextflow - If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/usage/installation) on how to set-up Nextflow.
-2. singularity-ce or docker - Information on how to install singularity-ce can be found [here](https://docs.sylabs.io/guides/4.1/user-guide/quick_start.html#quick-installation-steps) and information to install docker can be found [here](https://www.docker.com/). Docker must be running to use that profile.
-3. git - Information about git installation can be found [here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
+1. Nextflow - If you are new to Nextflow and nf-core, please refer to the
+   [Installing Nextflow](https://nf-co.re/docs/usage/installation) guide.
+2. singularity-ce or docker - Information on how to install singularity-ce can
+   be found in the [SingularityCE Quick
+   Start](https://docs.sylabs.io/guides/4.1/user-guide/quick_start.html#quick-installation-steps)
+   guide, and information to install docker can be found in the [Get
+   Docker](https://docs.docker.com/get-docker/) guide. **Note** Docker must be
+   running to use that profile.
+3. git - Information about git installation can be found in the [Installing
+   Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) guide.
 
 Make sure to [test your setup](https://nf-co.re/docs/usage/introduction#how-to-run-a-pipeline) with `-profile test,<singularity or docker>` to ensure that everything is installed properly before running the workflow on actual data. If you would like to further test the pipeline using our test data it can be downloaded from this link:
 
@@ -128,7 +135,7 @@ cd MIRA-NF
 
 Now, you can run the pipeline using two methods: locally or within a high computing cluster. In both cases you will need to launch the workflow from the mira-nf folder.
 
-# Input Parameters for MIRA-NF Workflows
+## Input Parameters for MIRA-NF Workflows
 
 | Flag      | Description                                                                                                                                                                                                                                                                                                                                     |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -222,11 +229,11 @@ qsub MIRA_nextflow.sh \
 
 Note that pipeline parameters can be provided via the NF or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration **_except for parameters_**; see [docs](https://nf-co.re/usage/configuration#custom-configuration-files).
 
-# MIRA-NF Utility Workflows
+## MIRA-NF Utility Workflows
 
 - [find_positions_of_interest](docs/find_positions_of_interest_docs/) - Will run the DAIS-ribosome on query and reference sequences, then report all amino acid and nucleotide alleles at specified positions, regardless of whether they differ from the reference. Requires `positions_of_interest`, `reference_seq_fasta`, and `variants_table` flags.
 
-# Quick Start: Running the Mira-nf Container in Docker
+## Quick Start: Running the Mira-nf Container in Docker
 
 1. [Install Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
