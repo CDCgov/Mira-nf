@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v2.3.1 - 2026-12-02
+## v2.3.1 - 2026-12-03
 
 - [Amanda Sullivan](https://github.com/mandysulli)
 - [Sam Wiley](https://github.com/samcwiley)
@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Program       | Version |
 | ------------- | ------- |
+| nextflow      | 25.10.4 |
 | irma-core     | 0.12.1  |
 | IRMA          | 1.4.0   |
 | DAIS-ribosome | 2.2.0   |
