@@ -22,8 +22,8 @@ process SUBSAMPLEPAIREDREADS {
     irma-core sampler \\
         ${R1} \\
         ${R2} \\
-        -1 ${sample}_subsampled_R1.fastq \\
-        -2 ${sample}_subsampled_R2.fastq \\
+        --output ${sample}_subsampled_R1.fastq \\
+        --output2 ${sample}_subsampled_R2.fastq \\
         --subsample-target ${target} \\
         --verbose \\
         1> ${sample}.subsampler.stdout.log \\

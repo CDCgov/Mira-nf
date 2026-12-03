@@ -7,15 +7,15 @@ To get started, you'll need to provide query sequences in FASTA format, a refere
 ![find_positions_of_int workflow](../../docs/images/find_variants_of_interst_workflow_img_v3.png)
 _find_positions_of_int workflow_
 
-### The Query Sequences Input
+## The Query Sequences Input
 
 The input file for this workflow is a FASTA file containing assembled sequences from your samples. If you've run the MIRA pipeline, you'll find this input file named `DAIS_ribosome_input.fasta` in the dais-ribosome folder within the aggregate outputs. You can also provide any other assembled sequences in FASTA format.
 
-### The Reference Sequence File
+## The Reference Sequence File
 
 The reference sequence file should contain the reference sequences in FASTA format thaty ou would like to compare your query seqeunces with. These will be used by DAIS-ribosome to align with and compare against your query sequences.
 
-```
+```fasta
 >PHUKET3073_B_HA_68235
 ATGAAGGCAATAATTGTACTACTCATGGTAGTAACATCCAACGCAGATCGAATCTGCACTGGGATAACATCTTCAAACTCACCTCATGTGGTCAAAACAGCTACTCAAGGGGAGGTCAATGTGACTGGCGTGATACCACTGACAACAACACCAACAAAATCTTATTTTGCAAATCTCAAAGGAACAAGGACCAGAGGGAAACTATGCCCGGACTGTCTCAACTGTACAGATCTGGATGTGGCCTTGGGCAGGCCAATGTGTGTGGGGACCACACCTTCTGCTAAAGCTTCAATACTCCATGAGGTCAGACCTGTTACATCCGGGTGCTTTCCTATAATGCACGACAGAACAAAAATCAGGCAACTACCCAATCTTCTCAGAGGATATGAAAAGATCAGGTTATCAACCCAAAACGTTATCGATGCAGAAAAAGCACCAGGAGGACCCTACAGACTTGGAACCTCAGGATCTTGCCCTAACGCTACCAGTAAAATCGGATTTTTTGCAACAATGGCTTGGGCTGTCCCAAAGGACAACTACAAAAATGCAACGAACCCACTAACAGTGGAAGTACCATACATTTGTACAGAAGGGGAAGACCAAATTACTGTTTGGGGGTTCCATTCGGATGACAAAACCCAAATGAAGAGCCTCTATGGAGACTCAAATCCTCAAAAGTTCACCTCATCTGCTAATGGAGTAACCACGCATTATGTTTCTCAGATTGGCGACTTCCCAGATCAAACAGAAGACGGAGGACTACCACAAAGCGGCAGAATTGTTGTTGATTACATGATGCAAAAACCTGGGAAAACAGGAACAATTGTCTATCAAAGGGGTGTTTTGTTGCCTCAAAAGGTGTGGTGCGCGAGTGGCAGGAGCAAAGTAATAAAAGGGTCATTGCCTTTAATTGGTGAAGCAGATTGCCTTCATGAAGAATACGGTGGATTAAACAAAAGCAAGCCTTACTACACAGGAAAACATGCAAAAGCCATAGGAAATTGCCCAATATGGGTAAAAACACCTTTGAAGCTTGCCAATGGAACCAAATATAGACCTCCTGCAAAACTATTGAAGGAAAGGGGTTTCTTCGGAGCTATTGCTGGTTTCCTAGAAGGAGGATGGGAAGGAATGATTGCAGGTTGGCACGGATACACATCTCACGGAGCACATGGAGTGGCAGTGGCGGCAGACCTTAAGAGTACACAAGAAGCTATAAATAAGATAACAAAAAATCTCAATTCTTTGAGTGAACTAGAAGTAAAGAACCTTCAAAGACTAAGTGGTGCCATGGATGAACTCCACAACGAAATACTCGAGCTGGATGAAAAAGTGGATGATCTCAGAGCTGACACTATAAGCTCACAAATAGAACTTGCAGTCTTGCTTTCCAACGAAGGAATAATAAACAGTGAAGACGAGCATCTATTGGCACTTGAGAGAAAACTAAAGAAAATGCTGGGTCCCTCTGCTGTAGACATAGGAAACGGATGCTTCGAAACCAAACACAAATGCAACCAGACCTGCTTAGACAGGATAGCTGCTGGCACCTTTAATGCAGGAGAATTTTCTCTCCCCACTTTTGATTCATTGAACATTACTGCTGCATCTTTAAATGATGATGGATTGGATAACCATACTATACTGCTCTATTACTCAACTGCTGCTTCTAGTTTGGCTGTAACATTAATGCTAGCTATTTTTATTGTTTATATGGTCTCCAGAGACAACGTTTCATGCTCCATCTGTCTATAA
 >PHUKET3073_B_MP_68238
@@ -41,20 +41,19 @@ ATGACATTGGCTAAAATTGAATTGTTAAAGCAACTGTTAAGGGACAATGAAGCCAAAACAGTACTGAAACAAACAACAGT
 
 The variants table should contain variant information and can be generated from your analysis. This table is used in conjunction with the positions of interest to filter and report the relevant alleles. The file format should match the output from your variant calling analysis.
 
+```tsv
+subtype protein positions amino_acid
+H1N1  NA 275   Y
+ALL   PA   38   F
+ALL   PA 38 M
+H3N2  NA  119  V
+H3N2  NA 292   K
+BVIC  NA 197   N
+BVIC  HA-signal   2  S
+BVIC  HA 200   S
 ```
-subtype	protein	positions	amino_acid
-H1N1	NA	275	Y
-ALL	PA	38	F
-ALL	PA	38	M
-H3N2	NA	119	V
-H3N2	NA	292	K
-BVIC	NA	197	N
-BVIC	HA-signal	2	S
-BVIC	HA	200	S
 
-```
-
-# Input Parameters for find_positions_of_interest Workflow
+### Input Parameters for find_positions_of_interest Workflow
 
 | Flag                    | Description                                                                                                                        |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -98,7 +97,7 @@ nextflow run ./main.nf \
 
 ## Output Layout
 
-```
+```csv
 query_name,ref_name,ctype,dais_reference,protein,aln_nt_position,ref_nt_position,query_nt_position,ref_nt,query_nt,position_in_codon,query_codon,ref_codon,aln_aa_position,ref_aa_position,query_aa_position,ref_aa_vs_query_aa,variant_of_interest
 sample_2_4,BRISBANE60_B_HA_295337I3,B_HA,BRISBANE60,HA-signal,4,4,4,A,.,1,...,AAG,2,2,2,K:2:.,false
 sample_2_4,BRISBANE60_B_HA_295337I3,B_HA,BRISBANE60,HA-signal,5,5,5,A,.,2,...,AAG,2,2,2,K:2:.,false

@@ -43,16 +43,16 @@ process PREPAREMIRAREPORTS {
     fi
 
     mira-oxide prepare-mira-reports \\
-        -w ${support_file_path} \\
-        -s ${samplesheet} \\
-        -i ./irma_reports \\
-        -p ${platform} \\
-        -v ${virus} \\
-        -q ${qc_path} \\
-        -c ${irma_config_type} \\
-        -t "${qc_setting}" \\
-        -r ${runid} \\
-        -o ./ \\
+        --workdir-path ${support_file_path} \\
+        --samplesheet ${samplesheet} \\
+        --irma-path ./irma_reports \\
+        --platform ${platform} \\
+        --virus ${virus} \\
+        --qc-yaml ${qc_path} \\
+        --irma-config ${irma_config_type} \\
+        --qc-template "${qc_setting}" \\
+        --runid ${runid} \\
+        --output-path ./ \\
         --fasta \\
         --figures json \\
         --html-summary \\
