@@ -1,4 +1,5 @@
 <!-- markdownlint-configure-file {"MD033": {"allowed_elements": ["details", "summary"]}} -->
+
 # cdcgov/mira-nf: Output
 
 ## Introduction
@@ -287,15 +288,15 @@ The collected results from IRMA and DAIS-Ribosome in JSON files - These are for 
 HTML files and combined amended consensus FASTA files are created in this step.
 
 - `aggregate_outputs/mira-reports`
-  - mira_\<runid\>_amended_consensus.fasta
-  - mira_\<runid\>_failed_amended_consensus.fasta
-  - mira_\<runid\>_amino_acid_consensus.fasta
-  - mira_\<runid\>_failed_amino_acid_consensus.fasta
-  - mira_\<sample_#\>_coverage.html
-  - mira_\<runid\>_summary.html
-  - mira_\<runid\>_pass_fail_heatmap.html
-  - mira_\<runid\>_coverage_heatmap.html
-  - mira_\<runid\>_barcode_distribution.html
+  - mira\_\<runid\>\_amended_consensus.fasta
+  - mira\_\<runid\>\_failed_amended_consensus.fasta
+  - mira\_\<runid\>\_amino_acid_consensus.fasta
+  - mira\_\<runid\>\_failed_amino_acid_consensus.fasta
+  - mira*\<sample*#\>\_coverage.html
+  - mira\_\<runid\>\_summary.html
+  - mira\_\<runid\>\_pass_fail_heatmap.html
+  - mira\_\<runid\>\_coverage_heatmap.html
+  - mira\_\<runid\>\_barcode_distribution.html
 
 Explanations of the summary HTML for Illumina data can be found here: <https://cdcgov.github.io/MIRA/articles/running-mira-cli-illumina.html#mira-cli-ouputs>
 Explanations of the summary HTML for ONT data can be found here: <https://cdcgov.github.io/MIRA/articles/running-mira-cli-ont.html>
@@ -303,7 +304,7 @@ Explanations of the summary HTML for ONT data can be found here: <https://cdcgov
 The collected results from IRMA and DAIS-Ribosome in CSV files
 
 - `aggregate_outputs/csv-files/`
-  - **mira_\<runid\>_aavars.csv**
+  - **mira\_\<runid\>\_aavars.csv**
 
     | Column Name             | Definition                                                             |
     | ----------------------- | ---------------------------------------------------------------------- |
@@ -314,7 +315,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
     | aa_variant_count        | Number of amino acid variants detected in the protein.                 |
     | aa_variants             | List of amino acid variant annotations.                                |
 
-  - **mira_\<runid\>_amended_consensus.csv**
+  - **mira\_\<runid\>\_amended_consensus.csv**
 
     | Column Name | Definition                             |
     | ----------- | -------------------------------------- |
@@ -325,7 +326,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
     | runid       | Sequencing run identifier.             |
     | instrument  | Sequencing instrument used.            |
 
-  - **mira_\<runid\>_amino_acid_consensus.csv**
+  - **mira\_\<runid\>\_amino_acid_consensus.csv**
 
     | Column Name | Definition                                            |
     | ----------- | ----------------------------------------------------- |
@@ -336,7 +337,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
     | runid       | Sequencing run identifier.                            |
     | instrument  | Sequencing instrument used.                           |
 
-  - **mira_\<runid\>_coverage.csv**
+  - **mira\_\<runid\>\_coverage.csv**
 
     | Column Name               | Definition                                                                                         |
     | ------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -352,7 +353,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
     | run_id                    | Unique identifier for the sequencing run.                                                          |
     | instrument                | Sequencing instrument used for the run.                                                            |
 
-  - **mira_\<runid\>_indels.csv**
+  - **mira\_\<runid\>\_indels.csv**
 
     | Column Name              | Definition                                                  |
     | ------------------------ | ----------------------------------------------------------- |
@@ -368,7 +369,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
     | runid                    | Sequencing run identifier.                                  |
     | instrument               | Sequencing instrument used.                                 |
 
-  - **mira_\<runid\>_irma_config.csv**
+  - **mira\_\<runid\>\_irma_config.csv**
 
     | Column Name  | Definition                             |
     | ------------ | -------------------------------------- |
@@ -379,7 +380,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
     | instrument   | Sequencing instrument used.            |
     | timestamp    | Timestamp of report generation.        |
 
-  - **mira_\<runid\>_reads.csv**
+  - **mira\_\<runid\>\_reads.csv**
 
     | Column Name       | Definition                                                                             |
     | ----------------- | -------------------------------------------------------------------------------------- |
@@ -400,7 +401,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
     - 4 - Primary data used in the final assembly phase (3-match)
     - 5 - Additional secondary data not used in the final assembly phase (3-altmatch)
 
-  - **mira_\<runid\>_summary.csv**
+  - **mira\_\<runid\>\_summary.csv**
 
     | Column Name                      | Definition                                                                                     |
     | -------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -458,7 +459,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
 
     _Note that values rounded to 3 decimal points._
 
-  - **mira_\<runid\>_minor_variants.csv**
+  - **mira\_\<runid\>\_minor_variants.csv**
 
     | Column Name        | Definition                                                                               |
     | ------------------ | ---------------------------------------------------------------------------------------- |
@@ -478,7 +479,7 @@ The collected results from IRMA and DAIS-Ribosome in CSV files
 Optional collected results from IRMA and DAIS-Ribosome in PARQ files
 
 - `aggregate_outputs/parquet-reports/`
-  - mira_\<runid\>_all_alleles.parq
+  - mira\_\<runid\>\_all_alleles.parq
 
     | Column Name                  | Definition                                                                                     |
     | ---------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -498,15 +499,15 @@ Optional collected results from IRMA and DAIS-Ribosome in PARQ files
 
     **All other files as described previously**
 
-  - mira_\<runid\>_amended_consensus.parq
-  - mira_\<runid\>_amino_acid_consensus.parq
-  - mira_\<runid\>_coverage.parq
-  - mira_\<runid\>_indels.parq
-  - mira_\<runid\>_irma_config.parq
-  - mira_\<runid\>_minor_variants.parq
-  - mira_\<runid\>_reads.parq
-  - mira_\<runid\>_samplesheet.parq
-  - mira_\<runid\>_summary.parq
+  - mira\_\<runid\>\_amended_consensus.parq
+  - mira\_\<runid\>\_amino_acid_consensus.parq
+  - mira\_\<runid\>\_coverage.parq
+  - mira\_\<runid\>\_indels.parq
+  - mira\_\<runid\>\_irma_config.parq
+  - mira\_\<runid\>\_minor_variants.parq
+  - mira\_\<runid\>\_reads.parq
+  - mira\_\<runid\>\_samplesheet.parq
+  - mira\_\<runid\>\_summary.parq
 
 ### Nextclade
 

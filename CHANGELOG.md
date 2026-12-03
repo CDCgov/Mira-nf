@@ -36,13 +36,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Dependencies`
 
 - [PR #202](https://github.com/CDCgov/Mira-nf/pull/202) - bump the nextclade tags for h1n1, h3n2 and sars-cov-2
-- [PR #203](https://github.com/CDCgov/Mira-nf/pull/203) - bump the mira-oxide to version 1.6.2 to resolve string in float column error. 
+- [PR #203](https://github.com/CDCgov/Mira-nf/pull/203) - bump the mira-oxide to version 1.6.2 to resolve string in float column error.
 
 ### `Changed`
 
 - [PR #199](https://github.com/CDCgov/Mira-nf/pull/199) - Changed `mira-oxide`
   and `irma-core` modules to use full argument names
-
 
 ## v2.3.0 - 2026-11-25
 
