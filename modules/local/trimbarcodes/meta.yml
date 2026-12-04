@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "trimbarcodes"
+description: Trim barcode sequences from reads and write read-length count tables before and after trimming
+keywords:
+    - barcode
+    - trimming
+    - nanopore
+    - read length
+tools:
+    - "irma-core trimmer":
+          description: "Read FastQ files and trim with various options"
+          homepage: "https://github.com/CDCgov/irma-core"
+          documentation: "https://github.com/CDCgov/irma-core/blob/main/docs/TRIMMER.md"
+          tool_dev_url: "https://github.com/CDCgov/irma-core"
+          licence: ["Apache-2.0"]
+          args_id: "$args"
+input:
+    - - meta:
+            type: map
+            description: Sample information. The `id` key is used as the sample identifier.
+      - barcode:
+            type: string
+            description: Barcode identifier associated with the input reads.
+            pattern: ".+"
+      - reads:
+            type: file
+            description: Input FastQ reads to barcode trim.
+            pattern: "*.{fastq,fastq.gz,fq,fq.gz}"
+      - seq:
+            type: string
+            description: Barcode sequence to remove from the reads.
+            pattern: ".+"
+output:
+    - bartrim_fastq:
+          - meta:
+                type: map
+                description: Groovy Map containing sample information.
+          - barcode:
+                type: string
+                description: Barcode identifier associated with the reads.
+          - "*_trimmed.fastq":
+                type: file
+                description: Barcode-trimmed FastQ reads.
+                pattern: "*_trimmed.fastq"
+    - pretrim_lengths:
+          - meta:
+                type: map
+                description: Groovy Map containing sample information.
+          - barcode:
+                type: string
+                description: Barcode identifier associated with the reads.
+          - "*.pretrim_lengths.csv":
+                type: file
+                description: Read-length counts before barcode trimming.
+                pattern: "*.pretrim_lengths.csv"
+                ontologies:
+                    - edam: http://edamontology.org/format_3752
+    - posttrim_lengths:
+          - meta:
+                type: map
+                description: Groovy Map containing sample information.
+          - barcode:
+                type: string
+                description: Barcode identifier associated with the reads.
+          - "*.posttrim_lengths.csv":
+                type: file
+                description: Read-length counts after barcode trimming.
+                pattern: "*.posttrim_lengths.csv"
+                ontologies:
+                    - edam: http://edamontology.org/format_3752
+    - bartrim_log_out:
+          - meta:
+                type: map
+                description: Groovy Map containing sample information.
+          - barcode:
+                type: string
+                description: Barcode identifier associated with the reads.
+          - "*.bartrim.stdout.log":
+                type: file
+                description: Standard output from barcode trimming.
+                pattern: "*.bartrim.stdout.log"
+    - bartrim_log_err:
+          - meta:
+                type: map
+                description: Groovy Map containing sample information.
+          - barcode:
+                type: string
+                description: Barcode identifier associated with the reads.
+                pattern: ".+"
+          - "*.bartrim.stderr.log":
+                type: file
+                description: Standard error from barcode trimming.
+                pattern: "*.bartrim.stderr.log"
+    - versions:
+          - versions.yml:
+                type: file
+                description: File containing software versions.
+                pattern: "versions.yml"
+                ontologies:
+                    - edam: http://edamontology.org/format_3750
+authors:
+    - "@dzw2"
+maintainers:
+    - "@dzw2"

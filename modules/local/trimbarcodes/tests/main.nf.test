@@ -1,0 +1,67 @@
+nextflow_process {
+
+    name "Test Process TRIMBARCODES"
+    script "../main.nf"
+    process "TRIMBARCODES"
+
+    tag "modules"
+    tag "modules_local"
+    tag "trimbarcodes"
+
+    test("single-end reads with length-count outputs") {
+
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [id: 'test'],
+                    'barcode01',
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+                    'AAGAAAGTTGTCGGTGTCTTTGTG'
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.bartrim_fastq[0][2] ==~ ".*/test_trimmed.fastq" },
+                { assert process.out.pretrim_lengths[0][2] ==~ ".*/test.barcode01.pretrim_lengths.csv" },
+                { assert process.out.posttrim_lengths[0][2] ==~ ".*/test.barcode01.posttrim_lengths.csv" },
+                { assert process.out.bartrim_log_out[0][2] ==~ ".*/test.barcode01.bartrim.stdout.log" },
+                { assert process.out.bartrim_log_err[0][2] ==~ ".*/test.barcode01.bartrim.stderr.log" },
+                { assert snapshot(process.out.versions).match() }
+            )
+        }
+    }
+
+    test("single-end reads with length-count outputs - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [id: 'test'],
+                    'barcode01',
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+                    'AAGAAAGTTGTCGGTGTCTTTGTG'
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.bartrim_fastq[0][2] ==~ ".*/test_trimmed.fastq" },
+                { assert process.out.pretrim_lengths[0][2] ==~ ".*/test.barcode01.pretrim_lengths.csv" },
+                { assert process.out.posttrim_lengths[0][2] ==~ ".*/test.barcode01.posttrim_lengths.csv" },
+                { assert process.out.bartrim_log_out[0][2] ==~ ".*/test.barcode01.bartrim.stdout.log" },
+                { assert process.out.bartrim_log_err[0][2] ==~ ".*/test.barcode01.bartrim.stderr.log" }
+            )
+        }
+    }
+}

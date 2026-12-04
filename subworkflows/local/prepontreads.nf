@@ -6,7 +6,7 @@
 
 include { FINDCHEMISTRY } from '../../modules/local/findchemistry'
 include { SUBSAMPLESINGLEREADS } from '../../modules/local/subsamplesinglereads'
-include { TRIMBARCODES } from '../../modules/local/trimbarcodes'
+include { TRIMBARCODES } from '../../modules/local/trimbarcodes/main'
 
 workflow PREPONTREADS {
     take:
@@ -86,14 +86,14 @@ workflow PREPONTREADS {
         trim_ch = new_ch4
             .combine(bc_ch)
             .filter { it[0].barcode == it[1].barcode }
-            .map { [it[0].sample, it[0].barcode, it[0].subsample_file_path, it[1].seq] }
+            .map { [[id: it[0].sample], it[0].barcode, it[0].subsample_file_path, it[1].seq] }
 
         TRIMBARCODES(trim_ch)
         ch_versions = ch_versions.unique().mix(TRIMBARCODES.out.versions)
 
         // Create IRMA channel
         new_ch5 = TRIMBARCODES.out.bartrim_fastq.map { item ->
-            [sample_ID: item[0], barcode: item[1], bartrim_fastq_path: item[2]]
+            [sample_ID: item[0].id, barcode: item[1], bartrim_fastq_path: item[2]]
         }
 
         irma_ch = new_ch5
