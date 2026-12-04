@@ -31,74 +31,75 @@ input:
             description: Barcode sequence to remove from the reads.
             pattern: ".+"
 output:
-    - bartrim_fastq:
-          - meta:
-                type: map
-                description: Groovy Map containing sample information.
-          - barcode:
-                type: string
-                description: Barcode identifier associated with the reads.
-          - "*_trimmed.fastq":
-                type: file
-                description: Barcode-trimmed FastQ reads.
-                pattern: "*_trimmed.fastq"
-    - pretrim_lengths:
-          - meta:
-                type: map
-                description: Groovy Map containing sample information.
-          - barcode:
-                type: string
-                description: Barcode identifier associated with the reads.
-          - "*.pretrim_lengths.csv":
-                type: file
-                description: Read-length counts before barcode trimming.
-                pattern: "*.pretrim_lengths.csv"
-                ontologies:
-                    - edam: http://edamontology.org/format_3752
-    - posttrim_lengths:
-          - meta:
-                type: map
-                description: Groovy Map containing sample information.
-          - barcode:
-                type: string
-                description: Barcode identifier associated with the reads.
-          - "*.posttrim_lengths.csv":
-                type: file
-                description: Read-length counts after barcode trimming.
-                pattern: "*.posttrim_lengths.csv"
-                ontologies:
-                    - edam: http://edamontology.org/format_3752
-    - bartrim_log_out:
-          - meta:
-                type: map
-                description: Groovy Map containing sample information.
-          - barcode:
-                type: string
-                description: Barcode identifier associated with the reads.
-          - "*.bartrim.stdout.log":
-                type: file
-                description: Standard output from barcode trimming.
-                pattern: "*.bartrim.stdout.log"
-    - bartrim_log_err:
-          - meta:
-                type: map
-                description: Groovy Map containing sample information.
-          - barcode:
-                type: string
-                description: Barcode identifier associated with the reads.
-                pattern: ".+"
-          - "*.bartrim.stderr.log":
-                type: file
-                description: Standard error from barcode trimming.
-                pattern: "*.bartrim.stderr.log"
-    - versions:
-          - versions.yml:
-                type: file
-                description: File containing software versions.
-                pattern: "versions.yml"
-                ontologies:
-                    - edam: http://edamontology.org/format_3750
+    bartrim_fastq:
+        - meta:
+              type: map
+              description: Groovy Map containing sample information.
+        - barcode:
+              type: string
+              description: Barcode identifier associated with the reads.
+        - "*_trimmed.fastq":
+              type: file
+              description: Barcode-trimmed FastQ reads.
+              pattern: "*_trimmed.fastq"
+    pretrim_lengths:
+        - meta:
+              type: map
+              description: Groovy Map containing sample information.
+        - barcode:
+              type: string
+              description: Barcode identifier associated with the reads.
+        - "*.pretrim_lengths.csv":
+              type: file
+              description: Read-length counts before barcode trimming.
+              pattern: "*.pretrim_lengths.csv"
+              ontologies:
+                  - edam: http://edamontology.org/format_3752
+    posttrim_lengths:
+        - meta:
+              type: map
+              description: Groovy Map containing sample information.
+        - barcode:
+              type: string
+              description: Barcode identifier associated with the reads.
+        - "*.posttrim_lengths.csv":
+              type: file
+              description: Read-length counts after barcode trimming.
+              pattern: "*.posttrim_lengths.csv"
+              ontologies:
+                  - edam: http://edamontology.org/format_3752
+    bartrim_log_out:
+        - meta:
+              type: map
+              description: Groovy Map containing sample information.
+        - barcode:
+              type: string
+              description: Barcode identifier associated with the reads.
+        - "*.bartrim.stdout.log":
+              type: file
+              description: Standard output from barcode trimming.
+              pattern: "*.bartrim.stdout.log"
+    bartrim_log_err:
+        - meta:
+              type: map
+              description: Groovy Map containing sample information.
+        - barcode:
+              type: string
+              description: Barcode identifier associated with the reads.
+              pattern: ".+"
+        - "*.bartrim.stderr.log":
+              type: file
+              description: Standard error from barcode trimming.
+              pattern: "*.bartrim.stderr.log"
+    versions:
+        - versions.yml:
+              type: file
+              description: File containing software versions.
+              pattern: "versions.yml"
+              ontologies:
+                  - edam: http://edamontology.org/format_3750
 authors:
-    - "@dzw2"
+    - "@samcwiley"
 maintainers:
-    - "@dzw2"
+    - "@samcwiley"
+    - "@mandysulli"

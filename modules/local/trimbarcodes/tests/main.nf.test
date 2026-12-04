@@ -8,16 +8,16 @@ nextflow_process {
     tag "modules_local"
     tag "trimbarcodes"
 
-    test("single-end reads with length-count outputs") {
+    test("influenza nanopore reads with length-count outputs") {
 
         when {
             process {
                 """
                 input[0] = Channel.of([
-                    [id: 'test'],
-                    'barcode01',
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
-                    'AAGAAAGTTGTCGGTGTCTTTGTG'
+                    [id: 'flu_test'],
+                    'barcode41',
+                    file("${projectDir}/tests/test_data/flu_wgs_ont/fastq_pass/barcode41/s3_subsampled.fastq.gz", checkIfExists: true),
+                    'GGAGTTCGTCCAGAGAAGTACACG'
                 ])
                 """
             }
@@ -26,17 +26,17 @@ nextflow_process {
         then {
             assertAll(
                 { assert process.success },
-                { assert process.out.bartrim_fastq[0][2] ==~ ".*/test_trimmed.fastq" },
-                { assert process.out.pretrim_lengths[0][2] ==~ ".*/test.barcode01.pretrim_lengths.csv" },
-                { assert process.out.posttrim_lengths[0][2] ==~ ".*/test.barcode01.posttrim_lengths.csv" },
-                { assert process.out.bartrim_log_out[0][2] ==~ ".*/test.barcode01.bartrim.stdout.log" },
-                { assert process.out.bartrim_log_err[0][2] ==~ ".*/test.barcode01.bartrim.stderr.log" },
+                { assert process.out.bartrim_fastq[0][2] ==~ ".*/flu_test_trimmed.fastq" },
+                { assert process.out.pretrim_lengths[0][2] ==~ ".*/flu_test.barcode41.pretrim_lengths.csv" },
+                { assert process.out.posttrim_lengths[0][2] ==~ ".*/flu_test.barcode41.posttrim_lengths.csv" },
+                { assert process.out.bartrim_log_out[0][2] ==~ ".*/flu_test.barcode41.bartrim.stdout.log" },
+                { assert process.out.bartrim_log_err[0][2] ==~ ".*/flu_test.barcode41.bartrim.stderr.log" },
                 { assert snapshot(process.out.versions).match() }
             )
         }
     }
 
-    test("single-end reads with length-count outputs - stub") {
+    test("influenza nanopore reads with length-count outputs - stub") {
 
         options "-stub"
 
@@ -44,10 +44,10 @@ nextflow_process {
             process {
                 """
                 input[0] = Channel.of([
-                    [id: 'test'],
-                    'barcode01',
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
-                    'AAGAAAGTTGTCGGTGTCTTTGTG'
+                    [id: 'flu_test'],
+                    'barcode41',
+                    file("${projectDir}/tests/test_data/flu_wgs_ont/fastq_pass/barcode41/s3_subsampled.fastq.gz", checkIfExists: true),
+                    'GGAGTTCGTCCAGAGAAGTACACG'
                 ])
                 """
             }
@@ -56,11 +56,11 @@ nextflow_process {
         then {
             assertAll(
                 { assert process.success },
-                { assert process.out.bartrim_fastq[0][2] ==~ ".*/test_trimmed.fastq" },
-                { assert process.out.pretrim_lengths[0][2] ==~ ".*/test.barcode01.pretrim_lengths.csv" },
-                { assert process.out.posttrim_lengths[0][2] ==~ ".*/test.barcode01.posttrim_lengths.csv" },
-                { assert process.out.bartrim_log_out[0][2] ==~ ".*/test.barcode01.bartrim.stdout.log" },
-                { assert process.out.bartrim_log_err[0][2] ==~ ".*/test.barcode01.bartrim.stderr.log" }
+                { assert process.out.bartrim_fastq[0][2] ==~ ".*/flu_test_trimmed.fastq" },
+                { assert process.out.pretrim_lengths[0][2] ==~ ".*/flu_test.barcode41.pretrim_lengths.csv" },
+                { assert process.out.posttrim_lengths[0][2] ==~ ".*/flu_test.barcode41.posttrim_lengths.csv" },
+                { assert process.out.bartrim_log_out[0][2] ==~ ".*/flu_test.barcode41.bartrim.stdout.log" },
+                { assert process.out.bartrim_log_err[0][2] ==~ ".*/flu_test.barcode41.bartrim.stderr.log" }
             )
         }
     }
