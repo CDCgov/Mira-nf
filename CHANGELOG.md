@@ -6,7 +6,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## v2.3.2 - 2026-12-05
 
 - [Amanda Sullivan](https://github.com/mandysulli)
-- [Sam Wiley](https://github.com/samcwiley)
 
 ### Associated Tags
 
@@ -35,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Dependencies`
 
-- [PR #205](https://github.com/CDCgov/Mira-nf/pull/205) - fixnextclade tag sars-cov-2
+- [PR #207](https://github.com/CDCgov/Mira-nf/pull/207) - fixnextclade tag sars-cov-2
 
 ## v2.3.1 - 2026-12-03
 
