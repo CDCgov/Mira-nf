@@ -33,12 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | sars-cov-2     | 2026-10-28--15-04-26Z |
 
 ### `Added`
-- [PR #213](https://github.com/CDCgov/Mira-nf/pull/213) - Added logic for MIra-nf docker container to be multiarch
+
+- [PR #213](https://github.com/CDCgov/Mira-nf/pull/213) - Added logic for Mira-nf docker container to be multiarch
 
 ### `Dependencies`
 
 - [PR #212](https://github.com/CDCgov/Mira-nf/pull/212) - update nextclade version to v3.31.0 and update rsv tags
-
 
 ## v2.3.2 - 2026-12-05
 
