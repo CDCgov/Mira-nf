@@ -3,6 +3,43 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v2.3.3 - 2026-12-22
+
+- [Amanda Sullivan](https://github.com/mandysulli)
+
+### Associated Tags
+
+| Program       | Version |
+| ------------- | ------- |
+| nextflow      | 25.10.4 |
+| irma-core     | 0.12.1  |
+| IRMA          | 1.4.0   |
+| DAIS-ribosome | 2.2.0   |
+| mira-oxide    | 1.6.2   |
+| nextclade     | 3.31.0  |
+
+### Nextclade Tags Used
+
+| Dataset        | Tag                   |
+| -------------- | --------------------- |
+| flu_h3n2_ha    | 2026-11-18--10-44-04Z |
+| flu_h1n1pdm_ha | 2026-11-18--10-44-04Z |
+| flu_vic_ha     | 2026-04-14--11-55-23Z |
+| flu_h3n2_na    | 2026-11-18--10-44-04Z |
+| flu_h1n1pdm_na | 2026-11-18--10-44-04Z |
+| flu_vic_na     | 2026-04-14--11-55-23Z |
+| rsv_a          | 2026-12-15--13-39-35Z |
+| rsv_b          | 2026-12-15--13-39-35Z |
+| sars-cov-2     | 2026-10-28--15-04-26Z |
+
+### `Added`
+
+- [PR #213](https://github.com/CDCgov/Mira-nf/pull/213) - Added logic for Mira-nf docker container to be multiarch
+
+### `Dependencies`
+
+- [PR #212](https://github.com/CDCgov/Mira-nf/pull/212) - update nextclade version to v3.31.0 and update rsv tags
+
 ## v2.3.2 - 2026-12-05
 
 - [Amanda Sullivan](https://github.com/mandysulli)

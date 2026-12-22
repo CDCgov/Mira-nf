@@ -23,20 +23,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Add custom CA properly
-COPY .certs/min-cdc-bundle-ca.crt /usr/local/share/ca-certificates/min-cdc-bundle-ca.crt
+COPY .certs/ca.crt /usr/local/share/ca-certificates/ca.crt
 
-RUN cat /usr/local/share/ca-certificates/min-cdc-bundle-ca.crt >> /etc/ssl/certs/ca.crt && update-ca-certificates
+RUN cat /usr/local/share/ca-certificates/ca.crt >> /etc/ssl/certs/ca.crt && update-ca-certificates
 
 ############# Install Singularity with GO ##################
-# This has to be the most up to date version or it will fail
-ENV GO_VERSION=1.26.4
-ENV SINGULARITY_VERSION=4.4.0
+# GO_VERSION has to be the most up to date version or it will fail
 
-RUN curl -L https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz -o go.tgz \
+# Set by BuildKit to the architecture being built (amd64 or arm64)
+ARG TARGETARCH
+
+RUN curl -fL https://go.dev/dl/go${GO_VERSION}.linux-${TARGETARCH}.tar.gz -o go.tgz \
     && tar -C /usr/local -xzf go.tgz \
     && rm go.tgz \
     && PATH=/usr/local/go/bin:$PATH \
-    && curl -L https://github.com/sylabs/singularity/releases/download/v${SINGULARITY_VERSION}/singularity-ce-${SINGULARITY_VERSION}.tar.gz -o s.tgz \
+    && curl -fL https://github.com/sylabs/singularity/releases/download/v${SINGULARITY_VERSION}/singularity-ce-${SINGULARITY_VERSION}.tar.gz -o s.tgz \
     && tar -xzf s.tgz \
     && cd singularity-ce-${SINGULARITY_VERSION} \
     && ./mconfig \
@@ -73,11 +74,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-setuptools \
     && rm -rf /var/lib/apt/lists/*
 
-# Add custom CA properly
-COPY .certs/min-cdc-bundle-ca.crt /usr/local/share/ca-certificates/
+# Debian puts Java in an architecture-specific directory, so link it to a common path
+ARG TARGETARCH
+RUN ln -sfn /usr/lib/jvm/java-17-openjdk-${TARGETARCH} /usr/lib/jvm/java-17-openjdk
 
-RUN cat /usr/local/share/ca-certificates/min-cdc-bundle-ca.crt >> /etc/ssl/certs/ca.crt \
-    && update-ca-certificates
+# Add custom CA to both the system and Java truststores.
+# Java imports only one certificate per file, so split the bundle first.
+# The final grep fails the build if nothing reached the Java truststore.
+COPY .certs/ca.crt /tmp/org-ca.crt
+
+RUN awk '/-----BEGIN CERTIFICATE-----/{f=sprintf("/usr/local/share/ca-certificates/org-ca-%02d.crt", ++n)} f{print > f} /-----END CERTIFICATE-----/{close(f); f=""}' /tmp/org-ca.crt \
+    && update-ca-certificates \
+    && keytool -list -cacerts -storepass changeit | grep "debian:org-ca-" \
+    && rm /tmp/org-ca.crt
 
 # Create environment variable to get base python version
 ARG python_version
@@ -93,14 +102,21 @@ ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 ENV PATH="$JAVA_HOME/bin:$PATH"
 ENV HOME=/root
 
-# Pull Nextflow
+# Must match the plugin version declared in nextflow.config
+ARG NF_SCHEMA_VERSION=2.3.0
+
+# Pull Nextflow and its plugins
 RUN mkdir -p /root/.nextflow/framework/25.10.4 \
-    && curl -L https://github.com/nextflow-io/nextflow/releases/download/v25.10.4/nextflow -o /usr/local/bin/nextflow --cacert /etc/ssl/certs/ca.crt \
+    && curl -fL https://github.com/nextflow-io/nextflow/releases/download/v25.10.4/nextflow -o /usr/local/bin/nextflow \
     && chmod +x /usr/local/bin/nextflow \
-    && curl -L https://www.nextflow.io/releases/v25.10.4/nextflow-25.10.4-one.jar \
+    && curl -fL https://www.nextflow.io/releases/v25.10.4/nextflow-25.10.4-one.jar \
     -o /root/.nextflow/framework/25.10.4/nextflow-25.10.4-one.jar \
-    --cacert /etc/ssl/certs/ca.crt \
-    && nextflow -version
+    && nextflow -version \
+    && nextflow plugin install nf-schema@${NF_SCHEMA_VERSION} \
+    && test -d /root/.nextflow/plugins/nf-schema-${NF_SCHEMA_VERSION}
+
+# Use the baked-in plugins; do not contact the registry at run time
+ENV NXF_OFFLINE=true
 
 ############# Set up MIRA-NF ##################
 
@@ -118,7 +134,7 @@ ARG MIRA_OXIDE_IMAGE=ghcr.io/cdcgov/mira-oxide:v1.6.2
 ARG IRMA_CORE_IMAGE=ghcr.io/cdcgov/irma-core:v0.12.1
 ARG IRMA_IMAGE=cdcgov/irma:v1.4.0
 ARG DAIS_RIBOSOME_IMAGE=cdcgov/dais-ribosome:v2.2.0
-ARG NEXTCLADE_IMAGE=nextstrain/nextclade:3.30.0
+ARG NEXTCLADE_IMAGE=nextstrain/nextclade:3.31.0
 
 # Pull Singularity images and convert to sandboxes
 RUN mkdir -p ${PROJECT_DIR}/sandboxes \
